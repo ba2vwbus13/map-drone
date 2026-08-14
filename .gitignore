@@ -1,0 +1,41 @@
+# ============================================================
+# GitHub にアップロードしないもの
+#   方針: 「再生成できるもの」「外部からcloneするもの」「現役でないもの」を除外し、
+#         自作コードと文書だけを公開する(合計 200KB 程度)
+# ============================================================
+
+# --- ROS 2 ビルド生成物(約250MB。colcon build で再生成できる)---
+px4_ws/build/
+px4_ws/install/
+px4_ws/log/
+
+# --- 外部リポジトリ(PX4公式から clone するもの。各自の .git を持つ)---
+#     復元: cd px4_ws/src && git clone https://github.com/PX4/px4_msgs.git
+#                          && git clone https://github.com/PX4/px4_ros_com.git
+px4_ws/src/px4_msgs/
+px4_ws/src/px4_ros_com/
+
+# --- 押入れ(mac時代の資料・旧実験画像。約30MB)---
+_押入れ/
+
+# --- 実行するたびに再生成されるもの ---
+camera_captures/
+*.ulg
+
+# --- 動画(13MB。必要なら GitHub Releases に添付する)---
+*.mp4
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- エディタ・OS ---
+.DS_Store
+*.swp
+*~
+
+# --- ローカル専用設定(このPCの権限設定。共有しない)---
+.claude/settings.local.json
